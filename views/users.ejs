@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Users</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>List of Users</h1>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+            <% users.forEach(user => { %>
+                <tr>
+                    <td><%= user.name %></td>
+                    <td><%= user.email %></td>
+                    <td>
+                        <form action="/delete/<%= user.id %>" method="POST" style="display:inline;">
+                            <button type="submit" class="delete-btn">Delete</button>
+                        </form>
+                        <a href="/edit/<%= user.id %>" class="edit-btn">Edit</a>
+                    </td>
+                </tr>
+            <% }); %>
+        </table>
+
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="/">Add New User</a>
+        </div>
+    </div>
+</body>
+</html>
